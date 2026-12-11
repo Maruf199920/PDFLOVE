@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Convert EPUB, PDF, Word, images, spreadsheets, and more with PDFLOVE."
+    />
+    <link rel="canonical" href="https://pdflove.com/" />
+    <title>PDFLOVE — EPUB to PDF Converter</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#" aria-label="PDFLOVE home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M7 6.5h12.5A5.5 5.5 0 0 1 25 12v13.5H12.5A5.5 5.5 0 0 1 7 20V6.5Z" />
+              <path d="M12 6.5V20a5.5 5.5 0 0 0 5.5 5.5M12 12h13" />
+            </svg>
+          </span>
+          <span>PDFLOVE</span>
+        </a>
+        <div class="header-actions">
+          <div class="privacy-pill">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21s7-3.2 7-9V5l-7-2-7 2v7c0 5.8 7 9 7 9Z" />
+              <path d="m9.2 12 1.8 1.8 3.8-4" />
+            </svg>
+            Your files stay private
+          </div>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">
+            <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+            </svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.5 14.2A8.3 8.3 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <aside class="ad-slot ad-slot-top" aria-label="Advertisement space">
+          <div class="ad-placeholder"></div>
+        </aside>
+
+        <section class="hero">
+          <div class="eyebrow">
+            <span></span>
+            EPUB to PDF converter
+          </div>
+          <h1>Turn your ebooks into<br /><em>beautiful PDFs.</em></h1>
+          <p class="hero-copy">
+            A simple, private way to convert EPUB files. No uploads, no account,
+            and no waiting.
+          </p>
+
+          <div class="converter-card" id="converterCard">
+            <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="Choose an EPUB file">
+              <input id="fileInput" type="file" accept=".epub,application/epub+zip" hidden />
+              <div class="upload-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" />
+                  <path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" />
+                </svg>
+              </div>
+              <h2>Drop your EPUB here</h2>
+              <p>or <span>browse files</span> from your device</p>
+              <small>Maximum file size: 100 MB</small>
+            </div>
+
+            <div class="file-panel" id="filePanel" hidden>
+              <div class="file-details">
+                <div class="file-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M6 2h8l4 4v16H6z" />
+                    <path d="M14 2v5h5M9 12h6M9 16h6" />
+                  </svg>
+                </div>
+                <div class="file-text">
+                  <strong id="fileName"></strong>
+                  <span id="fileMeta"></span>
+                </div>
+                <button class="remove-button" id="removeButton" aria-label="Remove file">
+                  <svg viewBox="0 0 24 24">
+                    <path d="m7 7 10 10M17 7 7 17" />
+                  </svg>
+                </button>
+              </div>
+              <div class="progress-track" id="progressTrack" hidden>
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+              <p class="status-text" id="statusText" aria-live="polite"></p>
+              <button class="convert-button" id="convertButton">
+                Convert to PDF
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14m-5-5 5 5-5 5" />
+                </svg>
+              </button>
+              <button class="download-button" id="downloadButton" hidden>
+                Download PDF
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 4v11m0 0 4-4m-4 4-4-4M5 20h14" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="trust-row">
+            <div>
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m8.5 12 2.2 2.2 4.8-5" /></svg>
+              <span><strong>100% private</strong>Processed on your device</span>
+            </div>
+            <div>
+              <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" /></svg>
+              <span><strong>Lightning fast</strong>No upload or server wait</span>
+            </div>
+            <div>
+              <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z" /><path d="M8 9h8M8 13h5" /></svg>
+              <span><strong>High quality</strong>Clean, readable pages</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="ad-slot ad-slot-inline" aria-label="Advertisement space">
+          <div class="ad-placeholder"></div>
+        </aside>
+
+        <section class="tools-section" aria-labelledby="tools-heading">
+          <div class="tools-heading">
+            <div>
+              <p class="section-label">One toolbox, every format</p>
+              <h2 id="tools-heading">Tools for every document</h2>
+            </div>
+            <p>
+              Convert, organize, and extract content from your files with a
+              growing collection of simple tools.
+            </p>
+          </div>
+
+          <div class="tools-grid">
+            <a class="tool-card active" href="#converterCard" aria-label="EPUB to PDF, available">
+              <span class="tool-icon epub-icon">EPUB</span>
+              <span class="tool-name">EPUB to PDF</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#jpgToWord" aria-label="JPG to Word">
+              <span class="tool-icon jpg-word">JPG</span>
+              <span class="tool-name">JPG to Word</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="pdf-text">
+              <span class="tool-icon pdf-text">PDF</span>
+              <span class="tool-name">PDF to Text</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="pdf-word">
+              <span class="tool-icon pdf-word">PDF</span>
+              <span class="tool-name">PDF to Word</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="text-pdf">
+              <span class="tool-icon text-pdf">TXT</span>
+              <span class="tool-name">Text to PDF</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="text-word">
+              <span class="tool-icon text-word">TXT</span>
+              <span class="tool-name">Text to Word</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="invert">
+              <span class="tool-icon invert">IN</span>
+              <span class="tool-name">Invert Image</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="text-image">
+              <span class="tool-icon text-image">TXT</span>
+              <span class="tool-name">Text to Image</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="image-pdf">
+              <span class="tool-icon image-pdf">IMG</span>
+              <span class="tool-name">Image to PDF</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="image-translate">
+              <span class="tool-icon translator">A↔A</span>
+              <span class="tool-name">Image Translator</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="qr-scan">
+              <span class="tool-icon qr">QR</span>
+              <span class="tool-name">QR Code Scanner</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="word-pdf">
+              <span class="tool-icon word-pdf">DOC</span>
+              <span class="tool-name">Word to PDF</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="pdf-jpg">
+              <span class="tool-icon pdf-jpg">PDF</span>
+              <span class="tool-name">PDF to JPG</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="merge-pdf">
+              <span class="tool-icon merge">PDF</span>
+              <span class="tool-name">Merge PDF</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="jpg-excel">
+              <span class="tool-icon jpg-excel">JPG</span>
+              <span class="tool-name">JPG to Excel</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="qr-create">
+              <span class="tool-icon qr-generator">QR</span>
+              <span class="tool-name">QR Code Generator</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="word-jpg">
+              <span class="tool-icon word-jpg">DOC</span>
+              <span class="tool-name">Word to JPG</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="pdf-excel">
+              <span class="tool-icon pdf-excel">PDF</span>
+              <span class="tool-name">PDF to Excel</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="barcode">
+              <span class="tool-icon barcode">|||</span>
+              <span class="tool-name">Barcode Scanner</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="pdf-csv">
+              <span class="tool-icon pdf-csv">PDF</span>
+              <span class="tool-name">PDF to CSV</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="excel-jpg">
+              <span class="tool-icon excel-jpg">XLS</span>
+              <span class="tool-name">Excel to JPG</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="word-excel">
+              <span class="tool-icon word-excel">DOC</span>
+              <span class="tool-name">Word to Excel</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="csv-excel">
+              <span class="tool-icon csv-excel">CSV</span>
+              <span class="tool-name">CSV to Excel</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="excel-pdf">
+              <span class="tool-icon excel-pdf">XLS</span>
+              <span class="tool-name">Excel to PDF</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="html-pdf">
+              <span class="tool-icon html-pdf">HTML</span>
+              <span class="tool-name">HTML to PDF</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="pdf-html">
+              <span class="tool-icon pdf-html">PDF</span>
+              <span class="tool-name">PDF to HTML</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="batch-image">
+              <span class="tool-icon batch-image">IMG</span>
+              <span class="tool-name">Batch Image to Text</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="ppt-pdf">
+              <span class="tool-icon ppt-pdf">PPT</span>
+              <span class="tool-name">PPT to PDF</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="excel-csv">
+              <span class="tool-icon excel-csv">XLS</span>
+              <span class="tool-name">Excel to CSV</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="bank">
+              <span class="tool-icon bank">BANK</span>
+              <span class="tool-name">Bank Statement Converter</span>
+              <span class="tool-status">Available</span>
+            </a>
+            <a class="tool-card" href="#toolWorkbench" data-tool="heic">
+              <span class="tool-icon heic">HEIC</span>
+              <span class="tool-name">HEIC to JPG</span>
+              <span class="tool-status">Available</span>
+            </a>
+          </div>
+        </section>
+
+        <aside class="ad-slot ad-slot-inline" aria-label="Advertisement space">
+          <div class="ad-placeholder"></div>
+        </aside>
+
+        <section class="feature-section" id="jpgToWord" aria-labelledby="jpg-word-heading">
+          <div class="feature-copy">
+            <p class="section-label">Image to document</p>
+            <h2 id="jpg-word-heading">JPG to Word</h2>
+            <p>
+              Extract text from a JPG image and download an editable Word
+              document. OCR happens in your browser.
+            </p>
+            <ul>
+              <li>Supports JPG and JPEG files</li>
+              <li>Editable DOCX output</li>
+              <li>No image upload required</li>
+            </ul>
+          </div>
+
+          <div class="feature-workbench">
+            <label class="feature-drop" id="jpgDropZone" for="jpgInput">
+              <input id="jpgInput" type="file" accept=".jpg,.jpeg,image/jpeg" hidden />
+              <span class="feature-drop-icon">JPG</span>
+              <strong>Drop a JPG image here</strong>
+              <span>or choose a file from your device</span>
+              <small>Maximum file size: 20 MB</small>
+            </label>
+
+            <div class="jpg-result" id="jpgResult" hidden>
+              <div class="jpg-file-row">
+                <div>
+                  <strong id="jpgFileName"></strong>
+                  <span id="jpgFileMeta"></span>
+                </div>
+                <button id="jpgRemove" type="button" aria-label="Remove JPG image">Remove</button>
+              </div>
+              <img id="jpgPreview" alt="Selected JPG preview" />
+              <label for="ocrText">Extracted text</label>
+              <textarea id="ocrText" rows="8" placeholder="Extracted text will appear here…"></textarea>
+              <div class="ocr-progress" id="ocrProgress" hidden>
+                <div><span id="ocrProgressFill"></span></div>
+                <small id="ocrStatus" aria-live="polite">Starting OCR…</small>
+              </div>
+              <div class="feature-actions">
+                <button class="secondary-action" id="ocrButton" type="button">Extract text</button>
+                <button class="primary-action" id="downloadDocx" type="button" disabled>Download Word</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="ad-slot ad-slot-inline" aria-label="Advertisement space">
+          <div class="ad-placeholder"></div>
+        </aside>
+
+        <section class="feature-section tool-workbench" id="toolWorkbench" aria-labelledby="toolTitle">
+          <div class="feature-copy">
+            <p class="section-label">Browser converter</p>
+            <h2 id="toolTitle">Choose a tool</h2>
+            <p id="toolDescription">Select any available tool above to begin.</p>
+          </div>
+          <div class="feature-workbench">
+            <label class="feature-drop" id="toolDropZone" for="toolFileInput">
+              <input id="toolFileInput" type="file" hidden />
+              <span class="feature-drop-icon" id="toolIcon">FILE</span>
+              <strong id="toolDropTitle">Choose a file</strong>
+              <span id="toolDropHint">Your file stays on this device</span>
+              <small id="toolFileHint">Select a supported file</small>
+            </label>
+            <div class="tool-result" id="toolResult" hidden>
+              <div class="jpg-file-row">
+                <div>
+                  <strong id="toolFileName"></strong>
+                  <span id="toolFileMeta"></span>
+                </div>
+                <button id="toolRemove" type="button">Remove</button>
+              </div>
+              <div id="toolTextWrap" hidden>
+                <label for="toolText">Text or content</label>
+                <textarea id="toolText" rows="8"></textarea>
+              </div>
+              <div id="toolQrWrap" hidden>
+                <label for="qrValue">Text to encode</label>
+                <input id="qrValue" type="text" placeholder="https://example.com" />
+                <canvas id="qrCanvas" width="280" height="280"></canvas>
+              </div>
+              <div class="ocr-progress" id="toolProgress" hidden>
+                <div><span id="toolProgressFill"></span></div>
+                <small id="toolStatus" aria-live="polite"></small>
+              </div>
+              <button class="primary-action tool-run" id="toolRun" type="button">Convert</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="how-section">
+          <p class="section-label">Simple by design</p>
+          <h2>From ebook to PDF in three steps</h2>
+          <div class="steps">
+            <article>
+              <span class="step-number">01</span>
+              <div class="step-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" /><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" /></svg>
+              </div>
+              <h3>Choose your EPUB</h3>
+              <p>Drag and drop your ebook or select it from your device.</p>
+            </article>
+            <article>
+              <span class="step-number">02</span>
+              <div class="step-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8" /><circle cx="12" cy="12" r="3" /></svg>
+              </div>
+              <h3>We convert it</h3>
+              <p>Your file is processed securely in your browser.</p>
+            </article>
+            <article>
+              <span class="step-number">03</span>
+              <div class="step-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 20h14" /></svg>
+              </div>
+              <h3>Download your PDF</h3>
+              <p>Save your new PDF and enjoy it anywhere.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>© 2026 PDFLOVE</span>
+        <p>Built for readers, by readers.</p>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="alert"></div>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
